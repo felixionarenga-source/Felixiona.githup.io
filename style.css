@@ -1,0 +1,440 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+    box-sizing: border-box; /* penting supaya padding tidak bikin melebar */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background: #111;
+    color: white;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    z-index: 1000;
+}
+
+nav h2.logo {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+}
+
+nav ul.menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul.menu li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul.menu li a:hover {
+    color: #00c3ff;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   TENTANG
+========================= */
+/* =========================
+   TENTANG SAYA
+========================= */
+/* =========================
+   TENTANG SAYA + ANIMASI
+========================= */
+.tentang {
+    padding: 80px 20px;
+    background: #0c0101;   /* background putih */
+    color: #070202;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 10px;
+}
+
+.tentang .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Judul dan paragraf animasi */
+.tentang-content h2,
+.tentang-content p {
+    opacity: 0;               /* awal transparan */
+    transform: translateY(50px); /* naik dari bawah */
+    transition: all 1s ease;  /* transisi halus */
+}
+
+/* saat terlihat */
+.tentang-content.show h2,
+.tentang-content.show p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tentang {
+    padding: 80px 20px;
+    /* background diganti gradient, tidak hitam */
+    background: linear-gradient(135deg, #eaebee, #010813); /* biru ke biru tua */
+    color: #f1f1f1;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 10px; /* opsional, biar sedikit lebih lembut */
+}
+
+.tentang .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.tentang h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    color: #cad7db; /* aksen biru terang */
+}
+
+.tentang p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+    text-justify: inter-word;
+    color: #e0e0e0;
+}
+
+.tentang-content {
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.tentang-content.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tentang h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.tentang p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* =========================
+   SKILL
+========================= */
+.skill {
+    padding: 80px 20px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.skill h2 {
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    font-size: 32px;
+}
+
+/* container skill cards */
+.skill-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* card skill */
+.card {
+    background: #1e1e1e;
+    color: white;
+    padding: 25px;
+    width: 220px;
+    min-height: 150px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #00c3ff;
+    color: black;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   PROJECT
+========================= */
+.project {
+    padding: 80px 20px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.project h2 {
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    width: 250px;
+    min-height: 250px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    text-align: center;
+    color: white;
+}
+
+.project-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   KONTAK
+========================= */
+/* =========================
+   KONTAK MENARIK
+========================= */
+
+#contact {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #00c3ff, #005fa3); /* biru gradient */
+    color: white;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#contact .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#contact h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+#contact p {
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* form */
+#contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#contact input,
+#contact textarea {
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+#contact textarea { min-height: 120px; resize: vertical; }
+
+#contact button {
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    background: #ffdd59;
+    color: #222;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#contact button:hover {
+    background: #ffc107;
+    transform: translateY(-3px);
+}
+
+/* social links */
+#contact .socials {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+#contact .socials a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border: 1px solid white;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+#contact .socials a:hover {
+    background: white;
+    color: #00c3ff;
+    transform: translateY(-3px);
+}
+
+/* animasi muncul saat scroll */
+.contact-content {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.contact-content.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+#contact {
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+}
+
+#contact .container {
+    max-width: 700px;      /* lebih luas supaya form kelihatan pas */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#contact h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+#contact p, 
+#contact input, 
+#contact textarea, 
+#contact button {
+    font-size: 16px;
+}
+
+#contact input, #contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: none;
+    box-sizing: border-box;
+}
+
+#contact textarea { min-height: 120px; resize: vertical; }
+
+#contact button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #00c3ff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contact button:hover {
+    background: #00a3cc;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media screen and (max-width: 768px) {
+    .skill-container, .project-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul.menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    #contact h1 {
+        font-size: 28px;
+    }
+}
